@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="0.48" stop-color="#fff6ea"/><stop offset="0.8" stop-color="#fbe9d7"/><stop offset="1" stop-color="#fff7ee"/></linearGradient>
+    <radialGradient id="warm" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd7a6" stop-opacity="0.78"/><stop offset="0.55" stop-color="#ffe6c9" stop-opacity="0.35"/><stop offset="1" stop-color="#ffe6c9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffb98a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb98a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.72"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <filter id="b1"><feGaussianBlur stdDeviation="38"/></filter>
+    <filter id="b2"><feGaussianBlur stdDeviation="78"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.045"/></feComponentTransfer></filter>
+  </defs>
+
+    <rect width="1920" height="1080" fill="url(#bg)"/>
+    <circle cx="1540" cy="180" r="600" fill="url(#warm)" opacity="0.7"/>
+    <circle cx="160" cy="980" r="560" fill="url(#peach)" opacity="0.55"/>
+    <g filter="url(#b2)" opacity="0.8">
+      <ellipse cx="480" cy="760" rx="620" ry="210" fill="#ffffff"/><ellipse cx="1430" cy="820" rx="560" ry="220" fill="#fff8ef"/><ellipse cx="1040" cy="250" rx="560" ry="150" fill="#fffdf9"/>
+    </g>
+    <g filter="url(#b1)" opacity="0.7" fill="#ffe8d2">
+      <ellipse cx="1330" cy="470" rx="330" ry="120"/><ellipse cx="270" cy="360" rx="250" ry="80"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-linecap="round">
+      <path d="M-80 700 C300 540 560 810 1020 640 C1370 512 1600 650 2020 520" stroke-width="86" opacity="0.55"/>
+      <path d="M-80 830 C360 700 660 920 1100 780 C1430 680 1700 792 2020 690" stroke-width="34" opacity="0.66"/>
+      <path d="M-80 900 C360 790 640 990 1100 860 C1450 765 1720 860 2020 780" stroke-width="8" opacity="0.8"/>
+    </g>
+    <g fill="#ffffff" opacity="0.9">
+      <circle cx="1700" cy="420" r="7"/><circle cx="1756" cy="470" r="3.5"/><circle cx="1648" cy="470" r="3"/><circle cx="1800" cy="380" r="3"/><circle cx="420" cy="210" r="4"/><circle cx="480" cy="170" r="2.5"/>
+    </g>
+    <rect width="1920" height="1080" filter="url(#grain)" opacity="0.7"/>
+  
+</svg>

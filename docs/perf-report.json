@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-27T15:39:12.071Z",
+  "checks": {
+    "fastResolve": {
+      "firstMs": 1003.4000000059605,
+      "secondMs": 0.19999998807907104,
+      "ok": true,
+      "cachedOk": true,
+      "same": true,
+      "quality": "无损 FLAC · 16bit/44.1kHz",
+      "duration": 227,
+      "error": ""
+    },
+    "localSwitchMs": [
+      {
+        "title": "午夜漫游",
+        "ok": true,
+        "ms": 15.1
+      },
+      {
+        "title": "潮汐来信",
+        "ok": true,
+        "ms": 13.8
+      },
+      {
+        "title": "云上电台",
+        "ok": true,
+        "ms": 14.4
+      },
+      {
+        "title": "霓虹雨季",
+        "ok": true,
+        "ms": 11.6
+      }
+    ],
+    "overlay": {
+      "openSyncMs": 0.5999999940395355,
+      "closeSyncMs": 0.09999999403953552,
+      "closedState": {
+        "auroraDisplay": "none",
+        "backdropFilter": "none"
+      },
+      "openState": {
+        "cls": true,
+        "auroraDisplay": "block",
+        "backdropFilter": "blur(42px) saturate(1.25) brightness(0.46)",
+        "transition": "0.2s, 0.24s, 0.24s"
+      },
+      "afterClose": {
+        "cls": false,
+        "auroraDisplay": "none",
+        "backdropFilter": "none"
+      }
+    },
+    "onlineFirstPlayMs": 2568,
+    "onlineNextMs": 1445.1,
+    "onlineNextInfo": {
+      "ms": 1445.0999999940395,
+      "changed": true,
+      "fromUid": "qq-001zMQr71F1Qo8",
+      "toUid": "ne-2662395717",
+      "fromTitle": "夜曲",
+      "title": "夜曲",
+      "source": "netease",
+      "quality": "320k 高品质"
+    }
+  },
+  "errors": [],
+  "gpu": {
+    "2d_canvas": "enabled",
+    "canvas_oop_rasterization": "enabled_on",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled_force",
+    "raw_draw": "disabled_off_ok",
+    "skia_graphite": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "vulkan": "disabled_off",
+    "webgl": "enabled",
+    "webgl2": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+  }
+}

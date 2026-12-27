@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4e4"/><stop offset="1" stop-color="#e9dcc4"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#164f71"/><stop offset="1" stop-color="#09283f"/></linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer><feBlend in="SourceGraphic" mode="overlay"/></filter>
+  </defs>
+
+    <rect width="1024" height="1024" fill="url(#paper)"/>
+    <circle cx="744" cy="284" r="150" fill="#ff7d5c"/>
+    <circle cx="744" cy="284" r="108" fill="none" stroke="#ffd3ba" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 12"/>
+    <path d="M0 640 C160 580 280 706 470 646 C660 586 800 676 1024 590 L1024 1024 L0 1024 Z" fill="#2d8790"/>
+    <path d="M0 720 C190 650 330 780 540 706 C760 628 880 742 1024 680 L1024 1024 L0 1024 Z" fill="#155674"/>
+    <path d="M0 806 C220 724 360 860 590 782 C800 710 900 802 1024 762 L1024 1024 L0 1024 Z" fill="url(#deep)"/>
+    <path d="M0 892 C200 836 380 920 600 860 C820 800 930 888 1024 852 L1024 1024 L0 1024 Z" fill="#071d30"/>
+    <g fill="none" stroke="#fff4df" stroke-width="3" opacity="0.55">
+      <path d="M40 672 C190 610 290 730 470 678 M560 734 C720 676 840 734 990 676"/>
+      <path d="M100 846 C260 790 380 860 552 810 M660 828 C790 790 870 842 960 814"/>
+    </g>
+    <g transform="translate(90 380)" opacity="0.9">
+      <path d="M0 0 L210 -70 L165 46 L54 12 L26 88 Z" fill="#fffaf0" stroke="#113a57" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M210 -70 L54 12 L92 42" fill="none" stroke="#113a57" stroke-width="4"/>
+    </g>
+    <g transform="translate(472 505) rotate(-9)"><rect x="-215" y="-142" width="430" height="284" rx="8" fill="#fffaf0" stroke="#113a57" stroke-width="5"/><path d="M-215 -142 L0 36 L215 -142" fill="none" stroke="#113a57" stroke-width="5" stroke-linejoin="round"/><path d="M-215 142 L-52 2 M215 142 L52 2" stroke="#113a57" stroke-width="5" opacity="0.7"/><circle cx="0" cy="34" r="40" fill="#ff7558"/><circle cx="0" cy="34" r="27" fill="none" stroke="#ffd9cb" stroke-width="2" stroke-dasharray="4 5"/><path d="M-30 86 H190 M-30 107 H120" stroke="#113a57" stroke-width="4" opacity="0.45"/></g>
+    <g transform="translate(900 590) rotate(7)"><rect x="-52" y="-34" width="104" height="68" rx="4" fill="none" stroke="#ff7d5c" stroke-width="4" stroke-dasharray="7 5"/><circle cx="0" cy="0" r="14" fill="#ff7d5c"/></g>
+    <text x="66" y="152" fill="#103750" font-size="108" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="800" letter-spacing="3" opacity="1" text-anchor="start" >潮汐来信</text>
+    <text x="74" y="220" fill="#1e6578" font-size="36" font-family="Georgia, serif" font-weight="400" letter-spacing="0" opacity="1" text-anchor="start" font-style="italic">Letters from the tide</text>
+    <text x="74" y="274" fill="#526a73" font-size="19" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="600" letter-spacing="4" opacity="1" text-anchor="start" >DREAM POP · 76 BPM</text>
+    <text x="952" y="952" fill="#f5ead6" font-size="20" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="600" letter-spacing="2.5" opacity="1" text-anchor="end" >SEA MAIL / 03</text>
+  
+</svg>

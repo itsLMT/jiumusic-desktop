@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file: https: http:; media-src 'self' file: blob: data: https: http:; font-src 'self' data:; connect-src 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>啾音乐 JIU MUSIC</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="app-main">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="返回发现音乐">
+          <img class="brand-logo" src="../assets/brand-icon.png" alt="啾音乐">
+          <div class="brand-text">
+            <div class="brand-name">啾音乐</div>
+            <div class="brand-sub">JIU MUSIC</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <div class="nav-label">探索</div>
+          <button class="nav-item active" data-route="home"><span class="nav-ico" data-icon="compass"></span><span class="nav-txt">发现音乐</span><span class="nav-active-dot"></span></button>
+          <div class="nav-label nav-label-gap">我的音乐</div>
+          <button class="nav-item" data-route="favorites"><span class="nav-ico" data-icon="heart"></span><span class="nav-txt">我的收藏</span><span class="nav-count" id="likeCount">0</span></button>
+          <button class="nav-item" data-route="recent"><span class="nav-ico" data-icon="clock"></span><span class="nav-txt">最近播放</span></button>
+          <button class="nav-item" data-route="local"><span class="nav-ico" data-icon="folder"></span><span class="nav-txt">本地音乐</span><span class="nav-count" id="localCount">0</span></button>
+          <button class="nav-item" data-route="downloads"><span class="nav-ico" data-icon="download"></span><span class="nav-txt">我的下载</span><span class="nav-count" id="downloadCount">0</span></button>
+        </nav>
+
+        <div class="sidebar-playlists" aria-label="我的歌单">
+          <div class="side-heading"><span>我的歌单</span><button class="side-add-btn" id="btnAddPlaylist" title="添加歌单" aria-label="添加歌单"><span data-icon="plus"></span></button></div>
+          <div id="sidebarPlaylists"></div>
+        </div>
+      </aside>
+
+      <section class="content-shell">
+        <header class="topbar" id="topbar">
+          <div class="topbar-left no-drag">
+            <button class="icon-btn top-nav-btn" id="btnBack" title="后退" aria-label="后退"><span data-icon="arrowLeft"></span></button>
+            <button class="icon-btn top-nav-btn" id="btnForward" title="前进" aria-label="前进"><span data-icon="arrowRight"></span></button>
+          </div>
+
+          <div class="search-wrap no-drag" id="searchWrap">
+            <span class="search-ico" data-icon="search"></span>
+            <input id="globalSearch" type="text" placeholder="搜索歌曲、歌手、专辑，或直接搜全网" autocomplete="off" spellcheck="false" maxlength="80" aria-label="搜索音乐">
+            <button class="search-clear" id="searchClear" title="清空搜索" aria-label="清空搜索"><span data-icon="x"></span></button>
+            <kbd class="search-kbd">Ctrl K</kbd>
+          </div>
+
+          <div class="topbar-right no-drag">
+            <button class="icon-btn top-icon" id="btnSettings" title="设置" aria-label="设置"><span data-icon="settings"></span></button>
+            <button class="profile-avatar" id="profileAvatar" title="界面定制" aria-label="界面定制"><span id="profileInitial">L</span><i></i></button>
+            <div class="win-controls">
+              <button class="win-btn" id="winMin" title="最小化" aria-label="最小化"><span data-icon="minus"></span></button>
+              <button class="win-btn" id="winMax" title="最大化 / 还原" aria-label="最大化或还原"><span data-icon="square"></span></button>
+              <button class="win-btn win-close" id="winClose" title="关闭" aria-label="关闭"><span data-icon="x"></span></button>
+            </div>
+          </div>
+        </header>
+
+        <main class="view-scroll" id="viewScroll" tabindex="-1">
+          <div class="view" id="view"></div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="player-dock" id="playerDock">
+      <div class="dock-topline"><div id="dockProgressFill"></div></div>
+      <div class="dock-now">
+        <button class="dock-cover" id="dockCoverBtn" title="打开播放器" aria-label="打开播放器">
+          <img id="dockCover" src="../assets/covers/neon-rain.svg" alt="">
+          <span class="dock-cover-glow"></span>
+        </button>
+        <div class="dock-meta">
+          <div class="dock-title-row">
+            <span class="dock-title" id="dockTitle">霓虹雨季</span>
+            <span class="mini-quality" id="dockQualityDot">母带</span>
+          </div>
+          <div class="dock-artist" id="dockArtistBtn" title="当前歌曲">岚屿 · 霓虹雨季</div>
+        </div>
+        <button class="icon-btn like-btn dock-like" id="dockLike" title="喜欢" aria-label="喜欢"><span data-icon="heart"></span></button>
+      </div>
+
+      <div class="dock-center">
+        <div class="dock-controls">
+          <button class="icon-btn mode-btn" id="btnShuffle" title="随机播放" aria-label="随机播放"><span data-icon="shuffle"></span></button>
+          <button class="icon-btn skip-btn" id="btnPrev" title="上一首" aria-label="上一首"><span data-icon="prev"></span></button>
+          <button class="play-main" id="btnPlay" title="播放 / 暂停" aria-label="播放或暂停"><span id="playIcon" data-icon="play"></span><span class="play-spinner" id="playSpinner" hidden></span></button>
+          <button class="icon-btn skip-btn" id="btnNext" title="下一首" aria-label="下一首"><span data-icon="next"></span></button>
+          <button class="icon-btn mode-btn" id="btnRepeat" title="循环模式" aria-label="循环模式"><span data-icon="repeat"></span></button>
+        </div>
+        <div class="dock-seek">
+          <span class="time-label" id="currentTime">0:00</span>
+          <div class="range-wrap">
+            <input id="seekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+            <div class="range-fill" id="seekFill"></div>
+          </div>
+          <span class="time-label" id="totalTime">2:37</span>
+        </div>
+      </div>
+
+      <div class="dock-right">
+        <button class="dock-quality-btn" id="dockQuality" title="选择播放品质" aria-label="选择播放品质">
+          <span class="dq-spark" data-icon="sparkle"></span>
+          <span class="dq-text"><b id="dockQualityMain">母带</b><small id="dockQualitySub">24bit / 96kHz</small></span>
+          <span class="dq-caret" data-icon="chevronDown"></span>
+        </button>
+        <button class="icon-btn dock-tool" id="btnQueue" title="播放队列" aria-label="播放队列"><span data-icon="queue"></span></button>
+        <div class="volume-wrap">
+          <button class="icon-btn dock-tool" id="btnMute" title="静音" aria-label="静音"><span data-icon="volume"></span></button>
+          <div class="range-wrap volume-range">
+            <input id="volumeBar" type="range" min="0" max="100" value="82" step="1" aria-label="音量">
+            <div class="range-fill" id="volumeFill"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="quality-pop hidden" id="qualityMenu" role="menu" aria-label="播放品质"></div>
+  </div>
+
+  <!-- 全屏沉浸播放 -->
+  <section class="now-playing" id="nowPlaying" aria-hidden="true">
+    <div class="np-backdrop" id="npBackdrop"></div>
+    <div class="np-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="np-header">
+      <button class="np-close" id="npClose"><span data-icon="chevronDown"></span>收起</button>
+      <div class="np-head-center">
+        <span class="np-head-label">NOW PLAYING</span>
+        <span class="np-head-sep"></span>
+        <span id="npHeaderAlbum">霓虹雨季</span>
+      </div>
+      <div class="np-head-right">
+        <span class="np-quality-chip" id="npQualityBadge">母带 · 24bit/96kHz</span>
+        <button class="np-icon-btn" id="npRefreshBtn" title="刷新当前页面" aria-label="刷新当前页面"><span data-icon="refresh"></span></button>
+        <button class="np-queue-btn" id="npQueueBtn"><span data-icon="queue"></span>队列</button>
+        <div class="np-win-controls">
+          <button class="win-btn" id="npWinMin" title="最小化" aria-label="最小化"><span data-icon="minus"></span></button>
+          <button class="win-btn" id="npWinMax" title="最大化 / 还原" aria-label="最大化或还原"><span data-icon="square"></span></button>
+          <button class="win-btn win-close" id="npWinClose" title="关闭" aria-label="关闭"><span data-icon="x"></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="np-body">
+      <section class="np-left">
+        <div class="np-art-stage">
+          <div class="np-halo" id="npHalo"></div>
+          <div class="np-vinyl" id="npVinyl"><div class="np-vinyl-label" id="npVinylLabel"></div></div>
+          <div class="np-art-frame" id="npArtFrame">
+            <img id="npCover" src="../assets/covers/neon-rain.svg" alt="">
+            <div class="np-art-sheen"></div>
+          </div>
+          <div class="np-floating-tag" id="npFloatingTag"><span data-icon="sparkle"></span><span id="npFloatingText">24bit / 96kHz · 原创母带</span></div>
+        </div>
+
+        <div class="np-track-head">
+          <div class="np-track-titles">
+            <div class="np-eyebrow" id="npEyebrow">TRACK 01 · 啾音乐原创曲库</div>
+            <h1 id="npTitle">霓虹雨季</h1>
+            <p id="npEn">Neon Rain After Dark</p>
+          </div>
+          <button class="icon-btn like-btn np-like" id="npLike" title="喜欢" aria-label="喜欢"><span data-icon="heart"></span></button>
+        </div>
+        <div class="np-meta-row" id="npMetaRow"></div>
+
+        <div class="np-transport">
+          <div class="np-transport-btns">
+            <button class="icon-btn" id="npShuffle" title="随机播放"><span data-icon="shuffle"></span></button>
+            <button class="icon-btn np-skip" id="npPrev" title="上一首"><span data-icon="prev"></span></button>
+            <button class="np-play" id="npPlay" title="播放 / 暂停"><span id="npPlayIcon" data-icon="play"></span><span class="play-spinner" id="npSpinner" hidden></span></button>
+            <button class="icon-btn np-skip" id="npNext" title="下一首"><span data-icon="next"></span></button>
+            <button class="icon-btn" id="npRepeat" title="循环模式"><span data-icon="repeat"></span></button>
+          </div>
+          <div class="np-seek-row">
+            <span class="time-label" id="npCurrentTime">0:00</span>
+            <div class="range-wrap np-range">
+              <input id="npSeekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+              <div class="range-fill" id="npSeekFill"></div>
+            </div>
+            <span class="time-label" id="npTotalTime">2:37</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="np-right">
+        <div class="np-tabs">
+          <button class="np-tab active" data-nptab="lyrics">歌词</button>
+          <button class="np-tab" data-nptab="info">歌曲信息</button>
+          <button class="np-tab" data-nptab="credits">制作手记</button>
+        </div>
+
+        <div class="np-panel active" id="npPanelLyrics">
+          <div class="np-lyric-caption"><span class="lyric-dot"></span><span id="npLyricCaption">纯音乐 · 概念词作</span><span class="np-lyric-actions"><button class="np-immersion-btn" id="btnImmersionLyrics"><span data-icon="expand"></span>沉浸歌词</button><button class="np-immersion-btn np-full-btn" id="btnFullLyrics"><span data-icon="fullscreen"></span>全屏歌词</button></span></div>
+          <div class="np-lyrics" id="npLyrics"></div>
+          <div class="np-wave" id="npWave" aria-hidden="true"></div>
+        </div>
+
+        <div class="np-panel" id="npPanelInfo">
+          <div class="np-info-hero">
+            <div class="np-info-cover"><img id="npInfoCover" src="../assets/covers/neon-rain.svg" alt=""></div>
+            <div><div class="np-info-kicker">曲目档案</div><h3 id="npInfoTitle">霓虹雨季</h3><p id="npInfoDesc"></p></div>
+          </div>
+          <div class="np-info-grid" id="npInfoGrid"></div>
+        </div>
+
+        <div class="np-panel" id="npPanelCredits">
+          <div class="np-credits-head">
+            <div class="np-credits-glyph" data-icon="vinyl"></div>
+            <div><div class="np-info-kicker">LINER NOTES</div><h3>关于这首歌</h3></div>
+          </div>
+          <blockquote id="npCreditsQuote"></blockquote>
+          <div class="np-credits-list" id="npCreditsList"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="np-footer">
+      <div class="np-footer-left"><span class="live-dot"></span><span id="npFooterSource">啾音乐原创曲库 · 离线母带</span></div>
+      <div class="np-footer-center" id="npFooterQuality">FLAC · 24bit / 96kHz · 2918kbps</div>
+      <div class="np-footer-right"><kbd>Space</kbd> 播放 / 暂停 <span class="dot-sep">·</span> <kbd>Esc</kbd> 收起</div>
+    </footer>
+  </section>
+
+  <!-- 沉浸歌词：只显示歌词的全屏页面 -->
+  <section class="lyrics-immersion" id="lyricsImmersion" aria-hidden="true">
+    <div class="li-aurora" aria-hidden="true"><i></i><i></i></div>
+    <header class="li-head">
+      <button class="li-exit" id="liExit"><span data-icon="chevronDown"></span><span>退出沉浸歌词</span></button>
+      <div class="li-now"><span class="live-dot"></span><span id="liTrackLabel">正在播放</span></div>
+      <div class="li-head-right">
+        <span class="li-quality" id="liQuality"></span>
+        <button class="li-full-btn li-fullscreen-btn" id="liFullLyrics"><span data-icon="fullscreen"></span>全屏歌词</button>
+        <button class="li-full-btn" id="liOpenNP">完整播放器</button>
+      </div>
+    </header>
+    <div class="li-stage">
+      <div class="li-scroll" id="liScroll" tabindex="-1"><div class="li-lines" id="immersionLyrics"></div></div>
+      <div class="li-fade li-fade-top"></div><div class="li-fade li-fade-bottom"></div>
+    </div>
+    <footer class="li-foot">
+      <div class="li-controls">
+        <button class="icon-btn li-tool" id="liPrev" title="上一首" aria-label="上一首"><span data-icon="prev"></span></button>
+        <button class="li-play" id="liPlay" title="播放 / 暂停" aria-label="播放或暂停"><span id="liPlayIcon" data-icon="play"></span></button>
+        <button class="icon-btn li-tool" id="liNext" title="下一首" aria-label="下一首"><span data-icon="next"></span></button>
+      </div>
+      <div class="li-progress">
+        <span class="li-time" id="liCurrentTime">0:00</span>
+        <div class="range-wrap li-range"><input id="liSeekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度"><div class="range-fill" id="liSeekFill"></div></div>
+        <span class="li-time" id="liTotalTime">--:--</span>
+      </div>
+      <div class="li-foot-hint"><kbd>Space</kbd> 播放 / 暂停 <span class="dot-sep">·</span> <kbd>Esc</kbd> 返回</div>
+    </footer>
+  </section>
+
+  <!-- 全屏歌词：占满整个屏幕，专辑封面与歌手写真轮播 -->
+  <section class="lyrics-full" id="lyricsFull" aria-hidden="true">
+    <div class="fl-bg" aria-hidden="true"><div class="fl-bg-layer" id="flBgA"></div><div class="fl-bg-layer" id="flBgB"></div></div>
+    <div class="fl-scrim" aria-hidden="true"></div>
+    <header class="fl-head">
+      <button class="fl-exit" id="flExit"><span data-icon="minimize2"></span><span>退出全屏歌词</span></button>
+      <div class="fl-now"><span class="fl-badge">FULLSCREEN LYRICS</span><span class="fl-dot"></span><span id="flTrackLabel">正在播放</span></div>
+      <div class="fl-head-right"><span class="fl-quality" id="flQuality"></span><button class="fl-icon-btn" id="flRefreshBtn" title="刷新当前全屏歌词与背景" aria-label="刷新全屏歌词"><span data-icon="refresh"></span></button></div>
+    </header>
+    <div class="fl-stage">
+      <aside class="fl-aside">
+        <div class="fl-cover-wrap"><img id="flCover" src="../assets/covers/neon-rain.svg" alt=""></div>
+        <div class="fl-meta"><div class="fl-title" id="flTitle">霓虹雨季</div><div class="fl-artist" id="flArtist">岚屿</div><div class="fl-album" id="flAlbum"></div></div>
+        <div class="fl-slide-caption" id="flSlideCaption">专辑封面</div>
+      </aside>
+      <div class="fl-lyrics-wrap">
+        <div class="fl-fade fl-fade-top"></div>
+        <div class="fl-scroll" id="flScroll" tabindex="-1"><div class="fl-lines" id="flLyrics"></div></div>
+        <div class="fl-fade fl-fade-bottom"></div>
+      </div>
+    </div>
+    <footer class="fl-foot">
+      <div class="fl-controls">
+        <button class="fl-ctrl-btn" id="flPrev" title="上一首" aria-label="上一首"><span data-icon="prev"></span></button>
+        <button class="fl-play-btn" id="flPlay" title="播放 / 暂停" aria-label="播放或暂停"><span id="flPlayIcon" data-icon="play"></span></button>
+        <button class="fl-ctrl-btn" id="flNext" title="下一首" aria-label="下一首"><span data-icon="next"></span></button>
+      </div>
+      <div class="fl-progress"><span class="fl-time" id="flCurrentTime">0:00</span><div class="range-wrap fl-range"><input id="flSeekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度"><div class="range-fill" id="flSeekFill"></div></div><span class="fl-time" id="flTotalTime">--:--</span></div>
+      <div class="fl-hint"><kbd>Space</kbd> 播放 / 暂停 <span class="dot-sep">·</span> <kbd>Esc</kbd> 退出全屏</div>
+    </footer>
+  </section>
+
+  <!-- 添加我的歌单：轻量选择面板 -->
+  <div class="playlist-picker hidden" id="playlistPicker" role="dialog" aria-modal="true" aria-label="添加我的歌单">
+    <div class="picker-card">
+      <div class="picker-head">
+        <div><div class="eyebrow">MY PLAYLISTS</div><h3>添加歌单到「我的歌单」</h3><p>搜全网歌单、粘贴平台歌单链接，或挑主题精选；导入后歌曲与封面缓存到本机，离线也能查看歌单。</p></div>
+        <button class="icon-btn" id="pickerClose" aria-label="关闭"><span data-icon="x"></span></button>
+      </div>
+      <div class="pk-tabs">
+        <button class="pk-tab active" data-pk-tab="online">全网歌单</button>
+        <button class="pk-tab" data-pk-tab="theme">主题精选</button>
+      </div>
+      <div class="pk-online-controls" id="pkOnlineControls">
+        <div class="pk-search-row">
+          <span class="pk-search-ico" data-icon="search"></span>
+          <input id="pkSearchInput" type="text" maxlength="40" placeholder="搜歌单关键词：周杰伦 / 学习 / 夜跑 / 粤语" autocomplete="off" spellcheck="false">
+          <button class="btn btn-primary btn-sm" id="pkSearchBtn">搜索</button>
+        </div>
+        <div class="pk-link-row">
+          <input id="pkLinkInput" type="text" maxlength="600" placeholder="或粘贴网易云 / QQ / 酷我 / 酷狗歌单链接，也支持“平台:歌单ID”" autocomplete="off" spellcheck="false">
+          <button class="btn btn-soft btn-sm" id="pkImportBtn">导入链接</button>
+        </div>
+      </div>
+      <div class="picker-list" id="pickerList"></div>
+    </div>
+  </div>
+
+  <!-- 播放队列抽屉 -->
+  <aside class="queue-drawer" id="queueDrawer" aria-hidden="true">
+    <div class="queue-head">
+      <div><div class="eyebrow">UP NEXT</div><h3>播放队列</h3></div>
+      <button class="icon-btn" id="queueClose" aria-label="关闭队列"><span data-icon="x"></span></button>
+    </div>
+    <div class="queue-now-wrap">
+      <div class="queue-section-label">正在播放</div>
+      <div id="queueNow"></div>
+    </div>
+    <div class="queue-section-label queue-next-label"><span>接下来播放</span><span id="queueCount"></span></div>
+    <div class="queue-list" id="queueList"></div>
+    <div class="queue-foot"><button id="queueClear" class="text-btn">清空后续队列</button><span>拖动排序将在下个版本开放</span></div>
+  </aside>
+
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+  <div class="download-status hidden" id="downloadStatus" aria-live="polite"></div>
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="./catalog.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#031522"/><stop offset="0.5" stop-color="#063545"/><stop offset="1" stop-color="#031019"/></linearGradient>
+    <radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#6fe8ff" stop-opacity="0.55"/><stop offset="0.55" stop-color="#2ba3c9" stop-opacity="0.2"/><stop offset="1" stop-color="#2ba3c9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5c8cff" stop-opacity="0.35"/><stop offset="1" stop-color="#5c8cff" stop-opacity="0"/></radialGradient>
+    <filter id="b1"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+  </defs>
+
+    <rect width="1920" height="1080" fill="url(#bg)"/>
+    <circle cx="1280" cy="510" r="520" fill="url(#g1)"/>
+    <circle cx="300" cy="860" r="450" fill="url(#g2)"/>
+    <g fill="none" stroke="#7be8ff" opacity="0.36">
+      <circle cx="1280" cy="510" r="120" stroke-width="2"/><circle cx="1280" cy="510" r="210" stroke-width="2"/><circle cx="1280" cy="510" r="315" stroke-width="2"/><circle cx="1280" cy="510" r="430" stroke-width="2"/><circle cx="1280" cy="510" r="560" stroke-width="2"/>
+    </g>
+    <g fill="none" stroke-linecap="round" opacity="0.65">
+      <path d="M-80 360 C240 240 420 470 760 330 C1040 214 1250 390 1540 300 C1720 245 1840 300 2020 260" stroke="#3ed2e6" stroke-width="3" opacity="0.5"/>
+      <path d="M-80 430 C260 310 460 540 820 400 C1100 292 1310 460 1600 370 C1770 320 1870 360 2020 330" stroke="#8df3ff" stroke-width="2" opacity="0.4"/>
+      <path d="M-80 780 C220 690 500 840 800 740 C1120 636 1380 800 1700 700 C1820 664 1880 686 2020 660" stroke="#5fcfe6" stroke-width="3" opacity="0.38"/>
+      <path d="M-80 880 C280 780 520 920 860 830 C1180 744 1440 890 1760 800 C1860 772 1920 790 2020 770" stroke="#9bf4ff" stroke-width="2" opacity="0.32"/>
+    </g>
+    <g fill="#bff8ff" opacity="0.55">
+      <circle cx="410" cy="250" r="4"/><circle cx="470" cy="180" r="2.4"/><circle cx="390" cy="140" r="2"/><circle cx="1640" cy="760" r="3.4"/><circle cx="1700" cy="690" r="2"/><circle cx="1560" cy="850" r="2.6"/><circle cx="980" cy="880" r="2"/><circle cx="240" cy="620" r="2.6"/>
+    </g>
+    <g filter="url(#b1)" opacity="0.3"><ellipse cx="500" cy="560" rx="340" ry="90" fill="#3fe0f0"/></g>
+    <rect width="1920" height="1080" filter="url(#grain)" opacity="0.45"/>
+  
+</svg>

@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-27T12:30:10.035Z",
+  "requested": 10,
+  "downloaded": 10,
+  "report": [
+    {
+      "title": "夜曲",
+      "artist": "周杰伦",
+      "status": "ok",
+      "quality": "无损 FLAC · 16bit/44.1kHz",
+      "sizeMB": 25.5,
+      "duration": 227,
+      "usedSource": "酷我音乐"
+    },
+    {
+      "title": "晴天",
+      "artist": "周杰伦",
+      "status": "ok",
+      "quality": "Hi-Res FLAC · 24bit/44.1kHz",
+      "sizeMB": 52.8,
+      "duration": 270,
+      "usedSource": "酷我音乐"
+    },
+    {
+      "title": "稻香",
+      "artist": "周杰伦",
+      "status": "ok",
+      "quality": "无损 FLAC · 16bit/44.1kHz",
+      "sizeMB": 24.8,
+      "duration": 223,
+      "usedSource": "酷狗音乐"
+    },
+    {
+      "title": "七里香",
+      "artist": "周杰伦",
+      "status": "ok",
+      "quality": "无损 FLAC · 16bit/44.1kHz",
+      "sizeMB": 34.2,
+      "duration": 299,
+      "usedSource": "酷狗音乐"
+    },
+    {
+      "title": "青花瓷",
+      "artist": "周杰伦",
+      "status": "ok",
+      "quality": "Hi-Res FLAC · 24bit/48kHz",
+      "sizeMB": 48.5,
+      "duration": 240,
+      "usedSource": "QQ 音乐"
+    },
+    {
+      "title": "光年之外",
+      "artist": "G.E.M.邓紫棋",
+      "status": "ok",
+      "quality": "Hi-Res FLAC · 24bit/48kHz",
+      "sizeMB": 48.1,
+      "duration": 235,
+      "usedSource": "酷我音乐"
+    },
+    {
+      "title": "孤勇者",
+      "artist": "陈奕迅",
+      "status": "ok",
+      "quality": "Hi-Res FLAC · 24bit/48kHz",
+      "sizeMB": 50.8,
+      "duration": 256,
+      "usedSource": "网易云音乐"
+    },
+    {
+      "title": "起风了",
+      "artist": "买辣椒也用券",
+      "status": "ok",
+      "quality": "Hi-Res FLAC · 24bit/48kHz",
+      "sizeMB": 69.9,
+      "duration": 326,
+      "usedSource": "酷我音乐"
+    },
+    {
+      "title": "江南",
+      "artist": "林俊杰",
+      "status": "ok",
+      "quality": "无损 FLAC · 16bit/44.1kHz",
+      "sizeMB": 30.2,
+      "duration": 268,
+      "usedSource": "网易云音乐"
+    },
+    {
+      "title": "演员",
+      "artist": "薛之谦",
+      "status": "ok",
+      "quality": "Hi-Res FLAC · 24bit/44.1kHz",
+      "sizeMB": 46.1,
+      "duration": 261,
+      "usedSource": "酷我音乐"
+    }
+  ]
+}

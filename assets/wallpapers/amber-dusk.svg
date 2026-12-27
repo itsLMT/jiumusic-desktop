@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+    <radialGradient id="bg" cx="0.7" cy="0.42" r="0.9"><stop offset="0" stop-color="#ffd27c"/><stop offset="0.3" stop-color="#d77430"/><stop offset="0.62" stop-color="#6b2a1a"/><stop offset="1" stop-color="#1b0c0c"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a6" stop-opacity="0.35"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe8b4" stop-opacity="0.9"/><stop offset="1" stop-color="#ff9d55" stop-opacity="0.25"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.065"/></feComponentTransfer></filter>
+  </defs>
+
+    <rect width="1920" height="1080" fill="url(#bg)"/>
+    <polygon points="0,0 620,0 1920,960 1920,1080 1320,1080 0,420" fill="url(#beam)" opacity="0.42"/>
+    <g fill="none" transform="translate(1380 480)">
+      <circle r="380" fill="#ffd27b" opacity="0.2"/>
+      <circle r="300" stroke="url(#arc)" stroke-width="30" opacity="0.72"/>
+      <circle r="238" stroke="#ffecc3" stroke-width="2" opacity="0.45" stroke-dasharray="3 14"/>
+      <circle r="160" stroke="#ffdf9f" stroke-width="2" opacity="0.4"/>
+      <circle r="92" fill="#ffe4a8" opacity="0.55"/>
+    </g>
+    <g fill="none" stroke="#ffd595" opacity="0.32" stroke-width="2.2">
+      <path d="M0 760 C300 690 520 790 820 720 C1120 650 1380 750 1700 680 C1800 660 1870 676 1920 664"/>
+      <path d="M0 820 C300 750 560 850 870 780 C1180 710 1440 810 1760 740 C1840 724 1890 736 1920 730"/>
+      <path d="M0 890 C320 822 600 912 920 848 C1240 784 1500 878 1810 816 C1870 804 1900 810 1920 806"/>
+      <path d="M0 960 C350 890 640 976 980 918 C1320 860 1580 944 1920 892"/>
+    </g>
+    <g fill="#ffe4ad" opacity="0.5">
+      <circle cx="260" cy="220" r="2.4"/><circle cx="330" cy="160" r="1.6"/><circle cx="180" cy="320" r="2"/><circle cx="560" cy="260" r="1.8"/><circle cx="1760" cy="920" r="2.4"/><circle cx="1680" cy="980" r="1.6"/>
+    </g>
+    <rect width="1920" height="1080" filter="url(#grain)" opacity="0.5"/>
+  
+</svg>
